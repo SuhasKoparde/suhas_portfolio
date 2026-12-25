@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Shield, Terminal,
   Network, BookOpen, Code2, ExternalLink, Menu, X, Download, ChevronRight,
-  LockKeyhole, FileSearch, Cpu, Radio, CheckCircle2
+  LockKeyhole, FileSearch, Cpu, Radio, CheckCircle2, BriefcaseBusiness, Wrench, ShieldCheck
 } from "lucide-react";
 import "./style.css";
 
@@ -65,7 +65,7 @@ function App() {
   const [decoded, setDecoded] = useState("");
 
   const nav = [
-    ["home", "Home"], ["about", "About"], ["skills", "Skills lab"],
+    ["home", "Home"], ["about", "About"], ["skills", "Skills"], ["experience", "Experience"],
     ["projects", "Projects"], ["learning", "Learning"], ["writing", "Publications"], ["contact", "Contact"]
   ];
 
@@ -85,10 +85,11 @@ function App() {
     if (!raw) return;
     const first = raw.split(/\s+/)[0].toLowerCase();
     const responses = {
-      help: "Commands: help, whoami, about, skills, projects, publications, github, linkedin, clear. Commands are simulated; no network requests are made.",
+      help: "Commands: help, whoami, about, skills, experience, projects, publications, github, linkedin, clear. Commands are simulated; no network requests are made.",
       whoami: "suhas — cybersecurity student and aspiring security professional.",
       about: "Exploring VAPT, network analysis, SOC workflows, application security and AI security.",
-      skills: "Focus areas: Wireshark packet analysis, Linux fundamentals, networking, VAPT concepts, Python and AI application security.",
+      skills: "Security: VAPT, web/API security, OWASP Top 10, reconnaissance, SOC fundamentals, incident response basics, LLM security. Tools: Burp Suite, Nmap, Nikto, Gobuster, Metasploit, Splunk, Wireshark, Kali Linux. Development: Python, TypeScript, FastAPI, React, Node.js, Express, MongoDB.",
+      experience: "Supraja Technologies | Cybersecurity Intern — VAPT Essentials and SOC L1 internship experience | Jul–Oct 2026. Also building practical experience through TryHackMe labs and hands-on security projects.",
       projects: "AI-Fuzzer | Cyberrange | SENTRA. Use the Projects section to open their repositories.",
       publications: "Medium articles will appear here after you add your Medium profile/feed URL.",
       github: PROFILE.github,
@@ -202,6 +203,14 @@ function App() {
       <section id="skills" className="section-wrap section-block">
         <div className="section-kicker">02 / HANDS-ON EXPLORATION</div>
         <div className="section-heading"><h2>Skills you can <span className="gradient-text">inspect.</span></h2><p>Explore a small, simulated packet capture and inspect what each protocol tells us. This is a learning demo, not a live capture.</p></div>
+        <div className="skill-matrix">
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><ShieldCheck/></div><h3>Security & VAPT</h3><p>Web and API security · OWASP Top 10 · VAPT methodology · Reconnaissance · Vulnerability assessment · Penetration-testing fundamentals</p></article>
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Network/></div><h3>Networking & SOC</h3><p>TCP/IP · DNS · Wireshark · Packet analysis · Splunk fundamentals · Security monitoring · Incident-response fundamentals</p></article>
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Wrench/></div><h3>Tools & Platforms</h3><p>Burp Suite · Nmap · Nikto · Gobuster · Metasploit · Kali Linux · Linux command line · TryHackMe</p></article>
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Cpu/></div><h3>AI & Application Security</h3><p>LLM security · Prompt-injection testing · Jailbreak testing · Data-leakage scenarios · Unsafe tool-use testing</p></article>
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Code2/></div><h3>Programming & Development</h3><p>Python · TypeScript · JavaScript · React · FastAPI · Node.js · Express · MongoDB</p></article>
+          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><LockKeyhole/></div><h3>Security Concepts</h3><p>Cryptography fundamentals · AES-256-GCM · X25519 · HKDF-SHA256 · Ed25519 · Secure communication concepts</p></article>
+        </div>
         <div className="lab-layout">
           <div className="lab-main panel">
             <div className="lab-title"><div><span className="live-dot"></span> PACKET INSPECTOR <small>sample_capture.pcap · simulated data</small></div><span className="lab-tag">WIRESHARK CONCEPTS</span></div>
@@ -223,6 +232,33 @@ function App() {
         <div className="mini-demo panel">
           <div><div className="section-kicker">BONUS / STEGANOGRAPHY CONCEPT</div><h3>Hide a message in plain sight.</h3><p>This small text-encoding demo illustrates the idea of transforming a message into another representation. It uses Base64 only — it does <strong>not</strong> embed data into image pixels or perform true steganography.</p></div>
           <div className="encode-box"><label>Message</label><input value={secret} onChange={e => setSecret(e.target.value)} /><button className="btn secondary small" onClick={encodeMessage}>Encode text</button>{encoded && <><label>Encoded text</label><textarea value={encoded} onChange={e => setEncoded(e.target.value)} /><button className="btn secondary small" onClick={decodeMessage}>Decode text</button></>}{decoded && <div className="decoded"><CheckCircle2 size={14}/> {decoded}</div>}</div>
+        </div>
+      </section>
+
+      <section id="experience" className="section-wrap section-block">
+        <div className="section-kicker">03 / EXPERIENCE & PRACTICE</div>
+        <div className="section-heading"><h2>Where I've <span className="gradient-text">learned by doing.</span></h2><p>Internship experience and hands-on practice that have shaped my cybersecurity foundations.</p></div>
+        <div className="experience-timeline">
+          <article className="experience-card panel">
+            <div className="experience-marker"><BriefcaseBusiness/></div>
+            <div className="experience-content">
+              <div className="experience-meta"><span>JUL 2026 — OCT 2026</span><span className="experience-type">INTERNSHIP</span></div>
+              <h3>Cybersecurity Intern</h3><h4>Supraja Technologies</h4>
+              <p>Internship training and practical exposure across VAPT Essentials and SOC L1 fundamentals.</p>
+              <ul><li>Worked through vulnerability assessment and penetration-testing concepts.</li><li>Developed foundational understanding of SOC L1 workflows and security monitoring.</li><li>Strengthened practical skills through guided exercises and security labs.</li></ul>
+              <div className="stack-list"><span>VAPT</span><span>SOC L1</span><span>Security Fundamentals</span></div>
+            </div>
+          </article>
+          <article className="experience-card panel">
+            <div className="experience-marker"><Terminal/></div>
+            <div className="experience-content">
+              <div className="experience-meta"><span>ONGOING PRACTICE</span><span className="experience-type">HANDS-ON LEARNING</span></div>
+              <h3>Cybersecurity Labs & Projects</h3><h4>TryHackMe · Personal Projects</h4>
+              <p>Building practical foundations through guided labs, CTF-style exercises and independent project development.</p>
+              <ul><li>Practising Linux, networking, reconnaissance and web-security concepts in learning environments.</li><li>Applying concepts through AI-Fuzzer, Cyberrange and secure-communication project work.</li></ul>
+              <div className="stack-list"><span>TryHackMe</span><span>CTF Labs</span><span>AI-Fuzzer</span><span>Cyberrange</span></div>
+            </div>
+          </article>
         </div>
       </section>
 
