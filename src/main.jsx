@@ -114,7 +114,6 @@ function App() {
 
   return <div className="app">
     <header className="topbar">
-      <a className="brand" href="#home" onClick={() => go("home")}><span className="brand-mark"><Shield size={17}/></span> SUHAS<span className="brand-dot">.</span></a>
       <nav className={mobileOpen ? "nav open" : "nav"}>
         {nav.map(([id, label]) => <button key={id} className={active === id ? "nav-link active" : "nav-link"} onClick={() => go(id)}>{label}</button>)}
       </nav>
@@ -208,8 +207,6 @@ function App() {
           <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Network/></div><h3>Networking & SOC</h3><p>TCP/IP · DNS · Wireshark · Packet analysis · Splunk fundamentals · Security monitoring · Incident-response fundamentals</p></article>
           <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Wrench/></div><h3>Tools & Platforms</h3><p>Burp Suite · Nmap · Nikto · Gobuster · Metasploit · Kali Linux · Linux command line · TryHackMe</p></article>
           <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Cpu/></div><h3>AI & Application Security</h3><p>LLM security · Prompt-injection testing · Jailbreak testing · Data-leakage scenarios · Unsafe tool-use testing</p></article>
-          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><Code2/></div><h3>Programming & Development</h3><p>Python · TypeScript · JavaScript · React · FastAPI · Node.js · Express · MongoDB</p></article>
-          <article className="skill-matrix-card panel"><div className="skill-matrix-icon"><LockKeyhole/></div><h3>Security Concepts</h3><p>Cryptography fundamentals · AES-256-GCM · X25519 · HKDF-SHA256 · Ed25519 · Secure communication concepts</p></article>
         </div>
         <div className="lab-layout">
           <div className="lab-main panel">
@@ -282,7 +279,12 @@ function App() {
           <article className="learning-card panel"><div className="learning-icon"><Radio/></div><div><span className="project-tag">TECHNICAL FOUNDATIONS</span><h3>Networking & security</h3><p>Continuing to strengthen networking, Linux, packet analysis and vulnerability assessment fundamentals.</p></div></article>
           <article className="learning-card panel"><div className="learning-icon"><BookOpen/></div><div><span className="project-tag">DOCUMENTATION</span><h3>Research & technical writing</h3><p>Learning by reading, testing ideas and explaining technical concepts through articles.</p></div></article>
         </div>
-        <div className="credential-note"><LockKeyhole size={17}/><p><strong>Certificates:</strong> No unverified certificate claims are displayed in this starter version. Add issuer, credential name, completion date and verification URL for each certificate you have earned.</p></div>
+        <div className="certification-grid">
+          <article className="certification-card panel"><div className="certification-icon"><ShieldCheck/></div><div><span className="project-tag">OPSWAT · SEPTEMBER 2026</span><h3>Introduction to Critical Infrastructure Protection (ICIP)</h3><p>Foundational learning on protecting critical infrastructure and its operational environments.</p></div></article>
+          <article className="certification-card panel"><div className="certification-icon"><CheckCircle2/></div><div><span className="project-tag">MASTERCARD · FORAGE</span><h3>Cybersecurity Job Simulation</h3><p>Practical job simulation focused on cybersecurity tasks and security problem-solving.</p></div></article>
+          <article className="certification-card panel"><div className="certification-icon"><CheckCircle2/></div><div><span className="project-tag">AIG · FORAGE</span><h3>Shields Up: Cybersecurity Job Simulation</h3><p>Job simulation exploring cybersecurity response and security operations scenarios.</p></div></article>
+          <article className="certification-card panel"><div className="certification-icon"><BookOpen/></div><div><span className="project-tag">EXCELR · 30-HOUR LIVE TRAINING</span><h3>Cyber Security: Essential Concepts and Applications</h3><p>Live training covering essential cybersecurity concepts and applications.</p></div></article>
+        </div>
       </section>
 
       <section id="writing" className="section-wrap section-block">
