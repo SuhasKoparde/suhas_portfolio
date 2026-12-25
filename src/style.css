@@ -37,3 +37,5 @@
 .certification-card h3{font-size:14px;line-height:1.5;margin:8px 0 6px}
 .certification-card p{font-size:10px;line-height:1.8;color:#9aaca1;margin:0}
 @media(max-width:680px){.certification-grid{grid-template-columns:1fr}}
+
+.certificate-link{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--green);font:10px var(--mono);border-bottom:1px solid #31543d;padding-bottom:4px}.certificate-link:hover{color:#c5f8d3}
