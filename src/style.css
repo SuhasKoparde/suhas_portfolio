@@ -27,3 +27,13 @@
 .experience-content ul{padding-left:18px;margin:10px 0}
 @media(max-width:900px){.skill-matrix{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.skill-matrix{grid-template-columns:1fr}.experience-card{grid-template-columns:1fr;padding:20px}.experience-marker{margin-bottom:0}}
+
+
+/* Certifications */
+.certification-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-top:18px}
+.certification-card{display:flex;gap:15px;padding:20px;align-items:flex-start}
+.certification-icon{flex:0 0 38px;width:38px;height:38px;border-radius:8px;background:#14251a;border:1px solid #2c5039;color:var(--green);display:grid;place-items:center}
+.certification-icon svg{width:18px;height:18px}
+.certification-card h3{font-size:14px;line-height:1.5;margin:8px 0 6px}
+.certification-card p{font-size:10px;line-height:1.8;color:#9aaca1;margin:0}
+@media(max-width:680px){.certification-grid{grid-template-columns:1fr}}
