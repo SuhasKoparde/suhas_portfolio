@@ -7,3 +7,23 @@
 /* First-impression interactive terminal */
 .terminal-entry{padding-top:46px;padding-bottom:34px;display:grid;grid-template-columns:.7fr 1.3fr;align-items:center;gap:28px;border-bottom:1px solid rgba(131,240,173,.08)}.terminal-entry-copy h1{font-size:clamp(30px,4vw,44px);letter-spacing:-.055em;margin:13px 0 10px}.terminal-entry-copy p{font-size:12px;line-height:1.8;color:var(--muted);max-width:300px}.terminal-entry .terminal-publications{max-width:none}.terminal-entry .terminal-output{height:112px}
 @media(max-width:680px){.terminal-entry{grid-template-columns:1fr;padding-top:30px;padding-bottom:26px;gap:10px}.terminal-entry-copy p{max-width:none}.terminal-entry .terminal-output{height:105px}}
+
+
+/* Skills matrix and experience timeline */
+.skill-matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}
+.skill-matrix-card{padding:19px;min-height:176px}
+.skill-matrix-icon,.experience-marker{width:38px;height:38px;border-radius:8px;background:#14251a;border:1px solid #2c5039;color:var(--green);display:grid;place-items:center}
+.skill-matrix-icon svg,.experience-marker svg{width:18px;height:18px}
+.skill-matrix-card h3{font-size:13px;margin:13px 0 7px}
+.skill-matrix-card p{font-size:10px;line-height:1.85;color:#9aaca1;margin:0}
+.experience-timeline{display:grid;gap:14px;max-width:900px}
+.experience-card{display:grid;grid-template-columns:50px 1fr;gap:17px;padding:25px}
+.experience-marker{width:42px;height:42px}
+.experience-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:9px var(--mono);letter-spacing:.08em;color:var(--green)}
+.experience-type{padding:5px 8px;border:1px solid #31543d;border-radius:4px;color:#9db9a5}
+.experience-content h3{font-size:19px;margin:13px 0 4px}
+.experience-content h4{font-size:12px;color:#c3d4c8;margin:0 0 10px}
+.experience-content p,.experience-content li{font-size:11px;line-height:1.85;color:#9aaca1}
+.experience-content ul{padding-left:18px;margin:10px 0}
+@media(max-width:900px){.skill-matrix{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.skill-matrix{grid-template-columns:1fr}.experience-card{grid-template-columns:1fr;padding:20px}.experience-marker{margin-bottom:0}}
