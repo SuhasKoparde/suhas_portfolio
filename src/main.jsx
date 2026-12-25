@@ -122,6 +122,18 @@ function App() {
     </header>
 
     <main>
+      <section id="terminal" className="terminal-entry section-wrap">
+        <div className="terminal-entry-copy">
+          <div className="section-kicker">START HERE / INTERACTIVE PORTFOLIO</div>
+          <h1>Curious? <span className="gradient-text">Explore.</span></h1>
+          <p>Start with a command. Discover my work, skills, projects and learning journey.</p>
+        </div>
+        <div className="terminal-publications panel">
+          <div className="terminal-head"><div className="window-dots"><i></i><i></i><i></i></div><span>suhas@writing-lab:~</span><span className="terminal-status">READ-ONLY DEMO</span></div>
+          <div className="terminal-output">{terminalLines.map((line,i)=><div className={line.startsWith("visitor@")?"cmd-line":line.startsWith("Suhas")?"terminal-muted":"output-line"} key={i}>{line}</div>)}</div>
+          <form className="terminal-input" onSubmit={runCommand}><span>visitor@portfolio:~$</span><input value={command} onChange={e=>setCommand(e.target.value)} placeholder="type a command..." aria-label="Terminal command"/><button aria-label="Run command"><ChevronRight size={18}/></button></form>
+        </div>
+      </section>
       <section id="home" className="hero section-wrap">
         <div className="hero-copy">
           <div className="eyebrow"><span className="pulse"></span> CYBERSECURITY PORTFOLIO <span className="eyebrow-line"></span> {PROFILE.location}</div>
@@ -241,11 +253,6 @@ function App() {
         <div className="section-kicker">05 / NOTES FROM THE FIELD</div>
         <div className="section-heading"><h2>Published & <span className="gradient-text">documented.</span></h2><p>Technical articles, notes and lessons learned — presented through a terminal-inspired interface.</p></div>
         <div className="publication-layout">
-          <div className="terminal-publications panel">
-            <div className="terminal-head"><div className="window-dots"><i></i><i></i><i></i></div><span>suhas@writing-lab:~</span><span className="terminal-status">READ-ONLY DEMO</span></div>
-            <div className="terminal-output">{terminalLines.map((line,i)=><div className={line.startsWith("visitor@")?"cmd-line":line.startsWith("Suhas")?"terminal-muted":"output-line"} key={i}>{line}</div>)}</div>
-            <form className="terminal-input" onSubmit={runCommand}><span>visitor@portfolio:~$</span><input value={command} onChange={e=>setCommand(e.target.value)} placeholder="type a command..." aria-label="Terminal command"/><button aria-label="Run command"><ChevronRight size={18}/></button></form>
-          </div>
           <div className="publication-info"><div className="panel-icon"><BookOpen/></div><h3>Explore my Medium writing</h3><p>Use the terminal commands to explore the portfolio, or open my Medium profile to read the original articles.</p><a className="btn primary" href={PROFILE.medium} target="_blank" rel="noreferrer">Visit Medium <ExternalLink size={15}/></a><div className="rss-note"><code>curl -L https://medium.com/feed/@yourusername</code><small>Medium RSS feed endpoint — replace with your actual username. The terminal is a safe simulation and does not execute shell commands or fetch external URLs.</small></div></div>
         </div>
       </section>
